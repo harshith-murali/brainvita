@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Brainvita</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="game-stage" aria-label="Brainvita board">
+        <div class="brand-row">
+          <div>
+            <p class="eyebrow">Indian Marble Solitaire</p>
+            <h1>Brainvita</h1>
+          </div>
+          <button class="icon-toggle" id="darkModeBtn" type="button" aria-label="Toggle dark mode" title="Dark mode">
+            <span aria-hidden="true">◐</span>
+          </button>
+        </div>
+
+        <div class="board-wrap">
+          <div id="board" class="board" aria-label="Brainvita game board"></div>
+        </div>
+      </section>
+
+      <aside class="side-panel" aria-label="Game controls and status">
+        <div class="status-grid">
+          <div class="stat">
+            <span>Moves</span>
+            <strong id="moveCount">0</strong>
+          </div>
+          <div class="stat">
+            <span>Marbles</span>
+            <strong id="marbleCount">32</strong>
+          </div>
+          <div class="stat wide">
+            <span>Timer</span>
+            <strong id="timer">00:00</strong>
+          </div>
+        </div>
+
+        <div id="message" class="message" role="status">Select a marble to begin.</div>
+
+        <div class="control-grid">
+          <button id="newGameBtn" type="button">New Game</button>
+          <button id="restartBtn" type="button">Restart</button>
+          <button id="undoBtn" type="button">Undo</button>
+          <button id="hintBtn" type="button">Hint</button>
+          <button id="solveBtn" type="button" class="primary">Solve</button>
+          <button id="soundBtn" type="button" aria-pressed="true">Sound On</button>
+        </div>
+
+        <div class="solution-panel">
+          <div class="solution-head">
+            <span>Solver</span>
+            <strong id="solutionStatus">Ready</strong>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="progressFill"></div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <div id="overlay" class="overlay" aria-hidden="true">
+      <div class="modal">
+        <button id="closeOverlayBtn" type="button" aria-label="Close">×</button>
+        <p id="overlayKicker">Game Over</p>
+        <h2 id="overlayTitle">No moves left</h2>
+        <p id="overlayText">Try again with a different route.</p>
+        <button id="overlayNewBtn" type="button">New Game</button>
+      </div>
+    </div>
+
+    <div id="solverLoader" class="solver-loader" aria-hidden="true">
+      <div class="spinner"></div>
+      <span>Searching the graph...</span>
+    </div>
+
+    <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+    <script src="script.js"></script>
+  </body>
+</html>
