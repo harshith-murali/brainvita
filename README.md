@@ -27,6 +27,11 @@ marble remaining to win.
 - Vanilla JavaScript
 - Vercel
 
+## Deployment
+
+The production site is hosted on Vercel. Pushes to `main` are deployed
+automatically through the connected GitHub repository.
+
 ## Local Demo
 
 Open `index.html` directly or serve the folder:
